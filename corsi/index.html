@@ -166,14 +166,14 @@
         <div class="p-6">
           <div class="flex items-start justify-between gap-3 mb-4">
             <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style="background:rgba(73,199,165,0.12)">
-              <span class="material-symbols-outlined" style="font-size:24px;color:#49C7A5">bedtime</span>
+              <span class="material-symbols-outlined" style="font-size:24px;color:#49C7A5">psychology</span>
             </div>
             <span class="badge badge-teal">Scopri</span>
           </div>
-          <h3 class="font-bold text-on-surface text-lg mb-1" style="font-family:'Manrope',sans-serif;">Reset Notturno</h3>
-          <p class="text-tertiary text-xs font-semibold uppercase tracking-wider mb-3">7 giorni · Autostima Applicata</p>
-          <p class="text-on-surface-variant text-sm leading-relaxed mb-5">Reset Notturno è un percorso audio guidato di 7 sere, circa 15 minuti a sera, per chi la sera ha la mente che non si ferma: impari a spegnere il rumore dei pensieri e, sera dopo sera, a ritrovare fiducia in te.</p>
-            <a href="/reset-notturno/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all active:scale-95"
+          <h3 class="font-bold text-on-surface text-lg mb-1" style="font-family:'Manrope',sans-serif;">Oltre la Legge dell'Attrazione</h3>
+          <p class="text-tertiary text-xs font-semibold uppercase tracking-wider mb-3">Mini-corso · 5 lezioni</p>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-5">Cosa succede davvero nella tua testa quando manifesti, e come trasformare un desiderio in risultati concreti: 5 lezioni video, workbook da stampare e audio ipnotico serale.</p>
+            <a href="/oltre-la-legge-dellattrazione/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all active:scale-95"
                style="background:#49C7A5;color:#101416">
               <span class="material-symbols-outlined text-base">arrow_forward</span>
               <span>Scopri il corso</span>
@@ -194,7 +194,7 @@
           <p class="text-on-surface-variant text-sm leading-relaxed mb-5">Il percorso avanzato. Costruisci una nuova identità solida in 21 giorni con tecniche ipnotiche e esercizi quotidiani.</p>
             <div class="flex items-center gap-2 text-on-surface-variant text-sm font-semibold">
               <span class="material-symbols-outlined" style="font-size:16px">lock</span>
-              <span>Disponibile dopo il Reset</span>
+              <span>In arrivo</span>
             </div>
         </div>
       </div>
@@ -318,11 +318,11 @@
             this.isLoggedIn = false;
             this.corsi = [
               {
-                id: 'reset-notturno',
-                title: 'Reset Notturno',
-                subtitle: '7 giorni · Autostima Applicata',
-                desc: 'Reset Notturno è un percorso audio guidato di 7 sere, circa 15 minuti a sera, per chi la sera ha la mente che non si ferma: impari a spegnere il rumore dei pensieri e, sera dopo sera, a ritrovare fiducia in te.',
-                icon: 'bedtime',
+                id: 'oltre-attrazione',
+                title: "Oltre la Legge dell'Attrazione",
+                subtitle: 'Mini-corso · 5 lezioni',
+                desc: "Cosa succede davvero nella tua testa quando manifesti, e come trasformare un desiderio in risultati concreti: 5 lezioni video, workbook da stampare e audio ipnotico serale.",
+                icon: 'psychology',
                 color: '#49C7A5',
                 iconBg: 'rgba(73,199,165,0.12)',
                 iconColor: '#49C7A5',
@@ -330,7 +330,7 @@
                 badgeLabel: 'Scopri',
                 unlocked: true,
                 progress: null,
-                link: '/reset-notturno/',
+                link: '/oltre-la-legge-dellattrazione/',
                 ctaLabel: 'Scopri il corso',
                 ctaIcon: 'arrow_forward',
                 lockLabel: ''
@@ -349,7 +349,7 @@
                 unlocked: false,
                 progress: null,
                 link: '#',
-                lockLabel: 'Disponibile dopo il Reset'
+                lockLabel: 'In arrivo'
               },
               {
                 id: 'sessioni-11',
@@ -396,6 +396,19 @@
             completedRN = parseInt(localStorage.getItem('rn_completed') || '0');
           }
 
+          let hasPurchasedOA = false;
+          try {
+            const po = await pb.collection('purchases').getList(1, 1, {
+              filter: `user='${this.user.id}' && product='oltre-attrazione' && status='active'`
+            });
+            hasPurchasedOA = po.totalItems > 0;
+          } catch(_) {}
+          let completedOA = 0;
+          try {
+            const pg = await pb.collection('progress').getFirstListItem(`user='${this.user.id}' && product_id='oltre-attrazione'`);
+            completedOA = (pg.completed_steps || []).length;
+          } catch(_) {}
+
           let hasPurchasedRN = false;
           try {
             const p = await pb.collection('purchases').getList(1, 1, {
@@ -435,7 +448,7 @@
               unlocked: false,
               progress: null,
               link: '#',
-              lockLabel: 'Disponibile dopo il Reset'
+              lockLabel: 'In arrivo'
             },
             {
               id: 'sessioni-11',
@@ -454,6 +467,25 @@
               lockLabel: ''
             }
           ];
+
+          // Il Reset Notturno non e' piu' venduto da solo: resta nel profilo di chi lo ha (acquisto diretto o 7 Audio Notturni dal checkout).
+          if (!hasPurchasedRN) this.corsi = this.corsi.filter(c => c.id !== 'reset-notturno');
+          this.corsi.unshift({
+            id: 'oltre-attrazione',
+            title: "Oltre la Legge dell'Attrazione",
+            subtitle: 'Mini-corso · 5 lezioni',
+            desc: "Cosa succede davvero nella tua testa quando manifesti, e come trasformare un desiderio in risultati concreti: 5 lezioni video, workbook da stampare e audio ipnotico serale.",
+            icon: 'psychology',
+            color: '#49C7A5',
+            iconBg: 'rgba(73,199,165,0.12)',
+            iconColor: '#49C7A5',
+            badgeClass: hasPurchasedOA ? 'badge-teal' : 'badge-grey',
+            badgeLabel: hasPurchasedOA ? 'Sbloccato' : 'Non acquistato',
+            unlocked: hasPurchasedOA,
+            progress: hasPurchasedOA ? Math.round(completedOA / 5 * 100) : null,
+            link: hasPurchasedOA ? '/oltre-la-legge-dellattrazione/corso.html' : '/oltre-la-legge-dellattrazione/',
+            lockLabel: 'Acquista per sbloccare'
+          });
 
           hideOverlay();
 
