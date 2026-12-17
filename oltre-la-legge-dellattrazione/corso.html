@@ -120,8 +120,8 @@
 
     <div class="mb-10 reveal" x-show="current">
       <div class="glass-card rounded-2xl overflow-hidden">
-        <video id="player" x-ref="video" controls playsinline preload="metadata" controlsList="nodownload" class="w-full bg-black" style="aspect-ratio:16/9"
-          :src="current ? (BASE + 'lezione-' + current.num + '.mp4') : ''" @ended="markDone(current.num)"></video>
+        <video id="player" x-ref="video" controls playsinline preload="metadata" class="w-full bg-black" style="aspect-ratio:16/9"
+          :src="current ? (BASE + '0' + current.num + '_Lezione_' + current.num + '.mp4') : ''" @ended="markDone(current.num)"></video>
         <div class="p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p class="text-[#49C7A5] text-xs font-bold uppercase tracking-widest" x-text="'Lezione ' + (current && current.num) + ' · ' + (current && current.min) + ' min'"></p>
@@ -152,13 +152,14 @@
         <span class="material-symbols-outlined text-[#C9A45C] text-3xl mb-2">menu_book</span>
         <h3 class="font-bold text-[#F5F7FA] text-lg mb-1" style="font-family:'Manrope',sans-serif;">Il Diario del Filtro</h3>
         <p class="text-[#bccac3] text-sm mb-4">Il workbook di 17 pagine, su fondo bianco: stampalo e usalo con le lezioni.</p>
-        <a :href="BASE + 'diario-del-filtro.pdf'" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#C9A45C;color:#101416"><span class="material-symbols-outlined text-base">download</span>Scarica il PDF</a>
+        <a :href="BASE + 'WORKBOOK_Il_Diario_del_Filtro.pdf'" target="_blank" download="Il Diario del Filtro.pdf" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#C9A45C;color:#101416"><span class="material-symbols-outlined text-base">download</span>Scarica il PDF</a>
       </div>
       <div class="glass-card rounded-2xl p-6 reveal">
         <span class="material-symbols-outlined text-[#49C7A5] text-3xl mb-2">headphones</span>
         <h3 class="font-bold text-[#F5F7FA] text-lg mb-1" style="font-family:'Manrope',sans-serif;">Audio Ipnotico Serale</h3>
         <p class="text-[#bccac3] text-sm mb-3">12 minuti, da ascoltare la sera in cuffia. Non ascoltarlo mentre guidi.</p>
-        <audio controls preload="none" class="w-full" :src="BASE + 'audio-ipnotico-serale.mp3'"></audio>
+        <audio controls preload="metadata" class="w-full mb-3" src="https://pub-afc8a9299f664f2695584e30f457a84e.r2.dev/oltre-attrazione/Audio%20ipnotico%20serale.mp3"></audio>
+        <a href="https://pub-afc8a9299f664f2695584e30f457a84e.r2.dev/oltre-attrazione/Audio%20ipnotico%20serale.mp3" download="Audio ipnotico serale.mp3" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#49C7A5;color:#101416"><span class="material-symbols-outlined text-base">download</span>Scarica l'audio</a>
       </div>
     </div>
 
