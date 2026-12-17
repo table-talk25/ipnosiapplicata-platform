@@ -26,7 +26,7 @@
     h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.18; color: #f5f7fa; }
     .w { max-width: 880px; margin: 0 auto; padding: 0 24px; }
     section { padding: 72px 0; border-top: 1px solid #1d2428; }
-    .hero { text-align: center; padding: 88px 0 72px; border: 0; }
+    .hero { text-align: center; padding: 48px 0 72px; border: 0; }
     .tag {
       display: inline-block;
       color: #49C7A5;
@@ -200,6 +200,10 @@
       border-top: 1px solid #1d2428;
     }
     footer a { color: #9aa6b2; text-decoration: underline; }
+    .topbar { text-align: center; padding: 22px 24px 0; }
+    .topbar .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .topbar img { height: 40px; width: auto; }
+    .topbar span { font: 800 20px Manrope, sans-serif; background: linear-gradient(135deg, #49C7A5, #3A63FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     footer .flogo img { height: 40px; width: auto; filter: brightness(2) drop-shadow(0 0 8px rgba(73,199,165,.25)); }
     footer .fl, footer .fs { margin-top: 18px; }
     footer .fs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
@@ -207,6 +211,8 @@
   </style>
 </head>
 <body>
+
+  <header class="topbar"><a href="/" class="brand"><img src="/assets/logoIpnoApp.png" alt="IpnosiApplicata"><span>IpnosiApplicata</span></a></header>
 
   <!-- HERO -->
   <section class="hero">
