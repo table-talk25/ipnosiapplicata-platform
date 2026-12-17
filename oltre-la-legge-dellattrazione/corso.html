@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MHK1RYYDXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MHK1RYYDXY');
+</script>
+
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Oltre la Legge dell'Attrazione — Area del corso | IpnosiApplicata</title>
+  <link rel="icon" type="image/png" href="/assets/logoIpnoApp.png"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.22.0/dist/pocketbase.umd.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background":"#101416","on-background":"#F5F7FA","surface":"#101416","on-surface":"#F5F7FA",
+            "primary":"#49C7A5","on-primary":"#101416","secondary":"#3A63FF","on-secondary":"#FFFFFF",
+            "tertiary":"#C9A45C","on-tertiary":"#101416","outline":"#86948e","outline-variant":"#3d4944",
+            "surface-container":"#1d2022","surface-container-low":"#191c1e","surface-container-high":"#272a2d",
+            "surface-container-highest":"#323538","surface-container-lowest":"#0b0f11",
+            "surface-variant":"#323538","on-surface-variant":"#bccac3"
+          },
+          borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+          fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-lg":["Manrope"],"headline-md":["Manrope"],"body-lg":["Inter"],"display-lg":["Manrope"]},
+          fontSize:{
+            "label-md":["14px",{"lineHeight":"1.2","letterSpacing":"0.05em","fontWeight":"600"}],
+            "body-md":["16px",{"lineHeight":"1.6","fontWeight":"400"}],
+            "headline-lg":["48px",{"lineHeight":"1.2","fontWeight":"600"}],
+            "headline-md":["32px",{"lineHeight":"1.3","fontWeight":"600"}],
+            "body-lg":["20px",{"lineHeight":"1.6","fontWeight":"400"}],
+            "display-lg":["64px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body{background-color:#101416;color:#F5F7FA;overflow-x:hidden;font-family:'Inter',sans-serif;}
+    .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;}
+    .glass-card{background:rgba(29,32,34,0.4);backdrop-filter:blur(12px);border:1px solid rgba(245,247,250,0.1);}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity 600ms ease,transform 600ms ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .progress-ring-circle{transition:stroke-dashoffset 1s ease;transform:rotate(-90deg);transform-origin:50% 50%;}
+    .day-card{background:rgba(29,32,34,0.6);backdrop-filter:blur(12px);border-radius:16px;border:1px solid rgba(61,73,68,0.4);transition:all 0.25s ease;overflow:hidden;position:relative;}
+    .day-card.completed{border-color:rgba(73,199,165,0.25);background:rgba(73,199,165,0.04);}
+    .day-card.active{border-color:rgba(201,164,92,0.35);background:rgba(201,164,92,0.05);box-shadow:0 0 24px rgba(201,164,92,0.1);}
+    .day-card.locked{opacity:0.45;cursor:not-allowed;}
+    .day-card:not(.locked):hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,0,0,0.35);}
+    .stat-card{background:rgba(29,32,34,0.8);border:1px solid rgba(61,73,68,0.4);border-radius:16px;padding:20px 24px;}
+    .status-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;}
+    .status-badge.completed{background:rgba(73,199,165,0.12);color:#49C7A5;border:1px solid rgba(73,199,165,0.2);}
+    .status-badge.active{background:rgba(201,164,92,0.12);color:#C9A45C;border:1px solid rgba(201,164,92,0.2);}
+    .status-badge.locked{background:rgba(61,73,68,0.3);color:#bccac3;border:1px solid rgba(61,73,68,0.4);}
+    .motivation-banner{background:linear-gradient(135deg,rgba(73,199,165,0.08),rgba(58,99,255,0.06));border:1px solid rgba(73,199,165,0.15);border-radius:16px;padding:28px;}
+    .cta-livello2{background:linear-gradient(135deg,rgba(201,164,92,0.1),rgba(201,164,92,0.03));border:1px solid rgba(201,164,92,0.22);border-radius:20px;}
+    .gradient-text{background:linear-gradient(135deg,#49C7A5,#3A63FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .disclaimer-bar{background:rgba(16,20,22,0.8);border:1px solid rgba(61,73,68,0.5);border-radius:14px;overflow:hidden;}
+    .disclaimer-mini-player{background:rgba(61,73,68,0.2);border-radius:100px;height:4px;cursor:pointer;}
+    .disclaimer-mini-fill{background:#bccac3;border-radius:100px;height:4px;transition:width 0.1s linear;pointer-events:none;}
+    .mini-play-btn{width:36px;height:36px;border-radius:50%;background:rgba(245,247,250,0.1);border:1px solid rgba(245,247,250,0.15);color:#bccac3;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s ease;flex-shrink:0;}
+    .mini-play-btn:hover{background:rgba(245,247,250,0.18);color:#F5F7FA;}
+    #loading-overlay{position:fixed;inset:0;z-index:200;background:#101416;display:flex;align-items:center;justify-content:center;transition:opacity 0.3s ease;}
+    #loading-overlay.hidden{opacity:0;pointer-events:none;}
+  </style>
+</head>
+
+<div id="loading-overlay">
+  <div style="text-align:center;">
+    <div style="width:44px;height:44px;border:2px solid rgba(73,199,165,0.25);border-top-color:#49C7A5;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;"></div>
+    <p style="color:#bccac3;font-size:14px;font-family:'Inter',sans-serif;">Verifica accesso…</p>
+  </div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<body x-data="corso()" x-init="init()">
+
+  <nav class="fixed top-0 w-full z-50 bg-[#101416]/92 backdrop-blur-xl border-b border-[#3d4944]/40">
+    <div class="flex justify-between items-center px-6 py-4 max-w-5xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/assets/logoIpnoApp.png" alt="IpnosiApplicata" class="h-8 w-auto" loading="lazy"/>
+          <span class="font-bold" style="font-size:16px;background:linear-gradient(135deg,#49C7A5,#3A63FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Manrope',sans-serif;">IpnosiApplicata</span>
+        </a>
+        <span class="text-[#3d4944] text-xs">/</span>
+        <span class="text-[#bccac3] font-semibold text-sm" style="font-family:'Manrope',sans-serif;">Oltre la Legge dell'Attrazione</span>
+      </div>
+      <a href="/dashboard/" class="text-[#bccac3] hover:text-[#49C7A5] transition-colors flex items-center gap-1.5 text-sm font-semibold">
+        <span class="material-symbols-outlined text-base">arrow_back</span>
+        Area personale
+      </a>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-24 px-6 max-w-5xl mx-auto">
+
+    <div class="mb-8 reveal">
+      <p class="text-[#3A63FF] font-bold text-xs uppercase tracking-widest mb-3">Il tuo mini-corso</p>
+      <h1 class="font-extrabold text-4xl md:text-5xl text-[#F5F7FA] mb-3" style="font-family:'Manrope',sans-serif;">Oltre la Legge dell'Attrazione</h1>
+      <p class="text-[#bccac3] text-lg max-w-xl leading-relaxed">5 lezioni, il workbook da stampare e l'Audio Ipnotico Serale. Guarda una lezione alla volta e fai l'esercizio con il workbook in mano.</p>
+    </div>
+
+    <div class="stat-card mb-8 reveal flex items-center justify-between gap-4">
+      <div><p class="text-[#bccac3] text-xs mb-0.5">Lezioni completate</p>
+        <p class="font-extrabold text-[#F5F7FA] text-2xl" style="font-family:'Manrope',sans-serif;" x-text="completedCount + '/5'"></p></div>
+      <div class="flex-1 max-w-xs h-2 rounded-full" style="background:rgba(61,73,68,0.5)"><div class="h-2 rounded-full" style="background:linear-gradient(90deg,#49C7A5,#3A63FF);transition:width .6s" :style="'width:' + (completedCount/5*100) + '%'"></div></div>
+    </div>
+
+    <div class="mb-10 reveal" x-show="current">
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <video id="player" x-ref="video" controls playsinline preload="metadata" controlsList="nodownload" class="w-full bg-black" style="aspect-ratio:16/9"
+          :src="current ? (BASE + 'lezione-' + current.num + '.mp4') : ''" @ended="markDone(current.num)"></video>
+        <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[#49C7A5] text-xs font-bold uppercase tracking-widest" x-text="'Lezione ' + (current && current.num) + ' · ' + (current && current.min) + ' min'"></p>
+            <p class="font-bold text-[#F5F7FA] text-lg" style="font-family:'Manrope',sans-serif;" x-text="current && current.title"></p>
+          </div>
+          <button @click="markDone(current.num)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#49C7A5;color:#101416">
+            <span class="material-symbols-outlined text-base">check</span><span x-text="isDone(current.num) ? 'Completata' : 'Segna come completata'"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="font-bold text-[#F5F7FA] text-xl mb-4 reveal" style="font-family:'Manrope',sans-serif;">Le 5 lezioni</h2>
+    <div class="grid gap-3 mb-12">
+      <template x-for="l in lessons" :key="l.num">
+        <button @click="play(l.num)" class="day-card text-left p-5 flex items-center gap-4 reveal" :class="isDone(l.num) ? 'completed' : (current && current.num === l.num ? 'active' : '')">
+          <span class="material-symbols-outlined text-2xl" :style="isDone(l.num) ? 'color:#49C7A5' : 'color:#bccac3'" x-text="isDone(l.num) ? 'check_circle' : 'play_circle'"></span>
+          <span class="flex-1">
+            <span class="block text-[#bccac3] text-xs font-semibold uppercase tracking-widest" x-text="'Lezione ' + l.num + ' · ' + l.min + ' min'"></span>
+            <span class="block font-bold text-[#F5F7FA]" style="font-family:'Manrope',sans-serif;" x-text="l.title"></span>
+          </span>
+        </button>
+      </template>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mb-12">
+      <div class="glass-card rounded-2xl p-6 reveal">
+        <span class="material-symbols-outlined text-[#C9A45C] text-3xl mb-2">menu_book</span>
+        <h3 class="font-bold text-[#F5F7FA] text-lg mb-1" style="font-family:'Manrope',sans-serif;">Il Diario del Filtro</h3>
+        <p class="text-[#bccac3] text-sm mb-4">Il workbook di 17 pagine, su fondo bianco: stampalo e usalo con le lezioni.</p>
+        <a :href="BASE + 'diario-del-filtro.pdf'" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#C9A45C;color:#101416"><span class="material-symbols-outlined text-base">download</span>Scarica il PDF</a>
+      </div>
+      <div class="glass-card rounded-2xl p-6 reveal">
+        <span class="material-symbols-outlined text-[#49C7A5] text-3xl mb-2">headphones</span>
+        <h3 class="font-bold text-[#F5F7FA] text-lg mb-1" style="font-family:'Manrope',sans-serif;">Audio Ipnotico Serale</h3>
+        <p class="text-[#bccac3] text-sm mb-3">12 minuti, da ascoltare la sera in cuffia. Non ascoltarlo mentre guidi.</p>
+        <audio controls preload="none" class="w-full" :src="BASE + 'audio-ipnotico-serale.mp3'"></audio>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-2xl p-6 reveal flex flex-wrap items-center justify-between gap-4" x-show="hasReset">
+      <div><h3 class="font-bold text-[#F5F7FA] text-lg" style="font-family:'Manrope',sans-serif;">I 7 Audio Notturni</h3>
+        <p class="text-[#bccac3] text-sm">Li hai aggiunti al tuo acquisto: sono pronti nel tuo percorso.</p></div>
+      <a href="/reset-notturno/dashboard.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm" style="background:#49C7A5;color:#101416"><span class="material-symbols-outlined text-base">arrow_forward</span>Vai agli audio</a>
+    </div>
+
+    <p class="text-[#86948e] text-xs mt-10 max-w-2xl">Percorso di crescita personale e mental coaching: non è una terapia e non sostituisce il parere di un medico o di uno psicologo.</p>
+  </main>
+
+  <script>
+    const PB_URL = 'https://api.ipnosiapplicata.it';
+    const pb = new PocketBase(PB_URL);
+    pb.autoCancellation(false);
+    const PRODUCT_ID = 'oltre-attrazione';
+    const BASE = 'https://pub-afc8a9299f664f2695584e30f457a84e.r2.dev/oltre-attrazione/';
+    const LESSONS = [
+      {num:1,min:14,title:'Non \u00e8 una calamita: \u00e8 un filtro'},
+      {num:2,min:10,title:'I 4 ingranaggi reali'},
+      {num:3,min:11,title:'Quando la magia fa male'},
+      {num:4,min:6,title:'Perch\u00e9 a qualcuno sembra funzionare'},
+      {num:5,min:12,title:'Il protocollo pratico in 5 mosse'}
+    ];
+
+    function hideOverlay() {
+      const el = document.getElementById('loading-overlay');
+      if (el) { el.classList.add('hidden'); setTimeout(() => el.remove(), 350); }
+    }
+
+    function corso() {
+      return {
+        lessons: LESSONS, done: [], current: null, hasReset: false, progressId: null, BASE: BASE,
+        get completedCount() { return this.done.length; },
+        isDone(n) { return this.done.includes(n); },
+        play(n) {
+          this.current = LESSONS.find(l => l.num === n);
+          this.$nextTick(() => { const v = this.$refs.video; if (v) { v.load(); v.scrollIntoView({behavior:'smooth', block:'center'}); } });
+        },
+        async markDone(n) {
+          if (this.done.includes(n)) return;
+          this.done = [...this.done, n].sort((a, b) => a - b);
+          const uid = pb.authStore.model.id;
+          const payload = { user: uid, product_id: PRODUCT_ID, current_step: Math.max(...this.done), completed_steps: this.done };
+          try {
+            if (this.progressId) await pb.collection('progress').update(this.progressId, payload);
+            else { const r = await pb.collection('progress').create(payload); this.progressId = r.id; }
+          } catch(e) { console.warn('Errore salvataggio progresso:', e.message); }
+        },
+        async init() {
+          if (!pb.authStore.isValid) {
+            window.location.href = '/login/?redirect=' + encodeURIComponent(window.location.href);
+            return;
+          }
+          try { await pb.collection('users').authRefresh(); }
+          catch(e) { if (e.status === 401) { pb.authStore.clear(); window.location.href = '/login/'; return; } }
+
+          const uid = pb.authStore.model.id;
+          let hasPurchased = false;
+          try {
+            const r = await pb.collection('purchases').getList(1, 10, { filter: `user='${uid}' && product='${PRODUCT_ID}' && status='active'` });
+            hasPurchased = r.totalItems > 0;
+          } catch(e) { console.warn('Errore verifica acquisto:', e.message); }
+          if (!hasPurchased) { window.location.href = '/oltre-la-legge-dellattrazione/'; return; }
+
+          try {
+            const r = await pb.collection('purchases').getList(1, 1, { filter: `user='${uid}' && product='reset-notturno' && status='active'` });
+            this.hasReset = r.totalItems > 0;
+          } catch(_) {}
+
+          try {
+            const prog = await pb.collection('progress').getFirstListItem(`user='${uid}' && product_id='${PRODUCT_ID}'`);
+            this.progressId = prog.id; this.done = prog.completed_steps || [];
+          } catch(_) {}
+
+          this.current = LESSONS.find(l => !this.done.includes(l.num)) || LESSONS[0];
+          hideOverlay();
+          this.$nextTick(() => {
+            setTimeout(() => {
+              const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+              }, { threshold: 0.08 });
+              document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+            }, 100);
+          });
+        }
+      };
+    }
+  </script>
+</body>
+</html>
