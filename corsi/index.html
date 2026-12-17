@@ -251,7 +251,14 @@
                 <span x-text="corso.ctaLabel || (corso.progress > 0 ? 'Continua' : 'Inizia')"></span>
               </a>
             </template>
-            <template x-if="!corso.unlocked">
+            <template x-if="!corso.unlocked && corso.buyLink">
+              <a :href="corso.buyLink" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all active:scale-95"
+                 :style="'background:' + corso.color + ';color:#101416'">
+                <span class="material-symbols-outlined text-base">lock_open</span>
+                <span x-text="corso.lockLabel"></span>
+              </a>
+            </template>
+            <template x-if="!corso.unlocked && !corso.buyLink">
               <div class="flex items-center gap-2 text-on-surface-variant text-sm font-semibold">
                 <span class="material-symbols-outlined" style="font-size:16px">lock</span>
                 <span x-text="corso.lockLabel"></span>
@@ -484,7 +491,8 @@
             unlocked: hasPurchasedOA,
             progress: hasPurchasedOA ? Math.round(completedOA / 5 * 100) : null,
             link: hasPurchasedOA ? '/oltre-la-legge-dellattrazione/corso.html' : '/oltre-la-legge-dellattrazione/',
-            lockLabel: 'Acquista per sbloccare'
+            lockLabel: 'Acquista per sbloccare',
+            buyLink: hasPurchasedOA ? null : '/oltre-la-legge-dellattrazione/'
           });
 
           hideOverlay();
