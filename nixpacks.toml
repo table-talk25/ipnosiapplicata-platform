@@ -1,0 +1,2 @@
+[start]
+cmd = '[[ -z "${PORT}" ]] && PORT=3000; sed "s/listen    3000;/listen    ${PORT};/g" /app/nginx.conf > /tmp/nginx.conf && nginx -c /tmp/nginx.conf'
